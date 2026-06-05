@@ -1,0 +1,16 @@
+.atl/
+
+# Ignore generated certificates and keys
+certs/**/*.pem
+certs/**/*.srl
+certs/**/*.csr
+certs/istio-east/
+certs/istio-west/
+certs/root-key.pem
+certs/root-cert.pem
+certs/root-cert.srl
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+

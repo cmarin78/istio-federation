@@ -1,0 +1,87 @@
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: backend-istio-east
+  namespace: demo
+spec:
+  hosts:
+  - backend-istio-east.demo.svc.cluster.local
+  addresses:
+  - 240.240.0.1
+  ports:
+  - number: 8080
+    name: http
+    protocol: HTTP
+  resolution: DNS
+  location: MESH_INTERNAL
+  endpoints:
+  - address: EAST_GW_IP
+    network: network-east
+    ports:
+      http: 32443
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: backend-istio-west
+  namespace: demo
+spec:
+  hosts:
+  - backend-istio-west.demo.svc.cluster.local
+  addresses:
+  - 240.240.0.2
+  ports:
+  - number: 8080
+    name: http
+    protocol: HTTP
+  resolution: DNS
+  location: MESH_INTERNAL
+  endpoints:
+  - address: WEST_GW_IP
+    network: network-west
+    ports:
+      http: 32443
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: frontend-istio-east
+  namespace: demo
+spec:
+  hosts:
+  - frontend-istio-east.demo.svc.cluster.local
+  addresses:
+  - 240.240.0.3
+  ports:
+  - number: 80
+    name: http
+    protocol: HTTP
+  resolution: DNS
+  location: MESH_INTERNAL
+  endpoints:
+  - address: EAST_GW_IP
+    network: network-east
+    ports:
+      http: 32443
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: frontend-istio-west
+  namespace: demo
+spec:
+  hosts:
+  - frontend-istio-west.demo.svc.cluster.local
+  addresses:
+  - 240.240.0.4
+  ports:
+  - number: 80
+    name: http
+    protocol: HTTP
+  resolution: DNS
+  location: MESH_INTERNAL
+  endpoints:
+  - address: WEST_GW_IP
+    network: network-west
+    ports:
+      http: 32443

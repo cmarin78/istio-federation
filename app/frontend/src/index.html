@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istio Multi-Cluster Federation Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Istio Multi-Cluster Federation Dashboard</h1>
+        <p>This dashboard monitors local services and probes cross-cluster reachability via Istio East-West Gateways and ServiceEntries.</p>
+        
+        <div class="card">
+            <h2>System Topology</h2>
+            <pre id="topology-art">
+  ======================================= ISTIO MULTI-PRIMARY FEDERATION =======================================
+  
+           [istio-east Cluster]                                             [istio-west Cluster]
+             (us-east-1)                                                      (eu-west-1)
+  
+       +----------------------+                                         +----------------------+
+       |   frontend-east      |                                         |   frontend-west      |
+       |      (nginx)         |                                         |      (nginx)         |
+       +----------+-----------+                                         +----------+-----------+
+                  |                                                                |
+                  | http://backend                                                 | http://backend
+                  v                                                                v
+       +----------+-----------+                                         +----------+-----------+
+       |   backend-east       |                                         |   backend-west       |
+       |   (FastAPI: 8080)    |                                         |   (FastAPI: 8080)    |
+       +----+-------------+---+                                         +----+-------------+---+
+            |             |                                                  |             |
+            | (local)     | (ServiceEntry:                                   | (local)     | (ServiceEntry:
+            |             |  backend-istio-west)                             |             |  backend-istio-east)
+            v             |                                                  v             |
+     [backend Pod]        | mTLS (Port 32443)                               [backend Pod]  | mTLS (Port 32443)
+                          v                                                                v
+                +---------+------------+                                         +---------+------------+
+                | eastwest-gateway     | &lt;---------------------------------------+ eastwest-gateway     |
+                | (east-ew: 32443)     |                                         | (west-ew: 32443)     |
+                +---------+------------+                                         +---------+------------+
+                          |                                                                |
+                          | (forward to local backend)                                     | (forward to local backend)
+                          v                                                                v
+                    [backend Pod]                                                    [backend Pod]
+                    
+  ==============================================================================================================
+            </pre>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>Local Environment Status</h2>
+                <div id="cluster-info"></div>
+            </div>
+            
+            <div class="card">
+                <h2>Federated Peer Probe</h2>
+                <div id="federation-status"></div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <button id="btn-refresh">Refresh Status</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: demo
+spec:
+  template:
+    metadata:
+      annotations:
+        sidecar.istio.io/inject: "true"
+    spec:
+      containers:
+      - name: app
+        env:
+        - name: CLUSTER_NAME
+          value: istio-west
+        - name: REGION
+          value: eu-west-1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: demo
+spec:
+  template:
+    metadata:
+      annotations:
+        sidecar.istio.io/inject: "true"
