@@ -98,10 +98,10 @@ echo "  istio-east node IP: ${EAST_IP}"
 echo "  istio-west node IP: ${WEST_IP}"
 
 echo ">>> Patching East-West gateway Service status with node IPs..."
-kubectl --context kind-istio-east patch svc istio-eastwestgateway -n istio-system -p \
+kubectl --context kind-istio-east patch svc istio-eastwestgateway -n istio-system --subresource=status -p \
   "{\"status\":{\"loadBalancer\":{\"ingress\":[{\"ip\":\"${EAST_IP}\"}]}}}"
 
-kubectl --context kind-istio-west patch svc istio-eastwestgateway -n istio-system -p \
+kubectl --context kind-istio-west patch svc istio-eastwestgateway -n istio-system --subresource=status -p \
   "{\"status\":{\"loadBalancer\":{\"ingress\":[{\"ip\":\"${WEST_IP}\"}]}}}"
 
 # Step 7: Exchange remote secrets for bidirectional API discovery

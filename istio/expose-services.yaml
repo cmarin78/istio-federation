@@ -18,7 +18,7 @@ spec:
   - address: EAST_GW_IP
     network: network-east
     ports:
-      http: 32443
+      http: 15443
 ---
 apiVersion: networking.istio.io/v1
 kind: ServiceEntry
@@ -40,7 +40,7 @@ spec:
   - address: WEST_GW_IP
     network: network-west
     ports:
-      http: 32443
+      http: 15443
 ---
 apiVersion: networking.istio.io/v1
 kind: ServiceEntry
@@ -62,7 +62,7 @@ spec:
   - address: EAST_GW_IP
     network: network-east
     ports:
-      http: 32443
+      http: 15443
 ---
 apiVersion: networking.istio.io/v1
 kind: ServiceEntry
@@ -84,4 +84,4 @@ spec:
   - address: WEST_GW_IP
     network: network-west
     ports:
-      http: 32443
+      http: 15443
